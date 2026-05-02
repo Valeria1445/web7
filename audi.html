@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аудит безопасности – Лабораторная работа №7 </title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Verdana', sans-serif;
+            background: linear-gradient(145deg, #d4e6f1 0%, #d9d2f0 100%);
+            color: #2c3a4b;
+            padding: 35px 25px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            background: rgba(255, 250, 245, 0.92);
+            border-radius: 35px;
+            box-shadow: 0 20px 35px rgba(96, 68, 128, 0.15);
+            overflow: hidden;
+            border: 1px solid #cfc3e8;
+        }
+
+        header {
+            background: #e8dfd9;
+            padding: 25px 35px;
+            text-align: center;
+            border-bottom: 2px solid #b8a9d4;
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            color: #5f4b8b;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #6f5b8e;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+
+        .student {
+            color: #8f7bb0;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .task {
+            background: #fefcf9;
+            margin: 30px;
+            border-radius: 28px;
+            padding: 25px;
+            border: 1px solid #e0d6f0;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            color: #5f4b8b;
+            border-left: 6px solid #9ac2b8;
+            padding-left: 18px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .step {
+            margin: 28px 0;
+            padding-left: 20px;
+            border-left: 3px solid #c9b6e2;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            color: #6f9e8f;
+            margin-bottom: 12px;
+            font-weight: 550;
+        }
+
+        .desc {
+            background: #f6f3fc;
+            padding: 12px 18px;
+            border-radius: 18px;
+            margin: 12px 0;
+            line-height: 1.5;
+            color: #3a4a5c;
+        }
+
+        .desc p, .desc ul {
+            margin: 6px 0;
+        }
+
+        .desc ul {
+            margin-left: 20px;
+        }
+
+        .command {
+            background: #f0ede8;
+            font-family: 'Courier New', monospace;
+            padding: 10px 15px;
+            border-radius: 18px;
+            margin: 12px 0;
+            border-left: 5px solid #9ac2b8;
+            overflow-x: auto;
+            color: #4e3d6b;
+            font-size: 0.95rem;
+        }
+
+        .screenshot {
+            text-align: center;
+            margin: 18px 0;
+        }
+
+        .screenshot img {
+            max-width: 100%;
+            border-radius: 22px;
+            border: 1px solid #cfc3e8;
+        }
+
+        .caption {
+            font-style: italic;
+            font-size: 0.85rem;
+            color: #8f7bb0;
+            margin-top: 8px;
+        }
+
+        code {
+            background: #e5ddf5;
+            padding: 2px 6px;
+            border-radius: 12px;
+            font-family: monospace;
+            color: #6f9e8f;
+            font-weight: 500;
+        }
+
+        footer {
+            background: #e8dfd9;
+            text-align: center;
+            padding: 18px;
+            font-size: 0.85rem;
+            color: #8f7bb0;
+            border-top: 1px solid #cfc3e8;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 25px;
+            margin-bottom: 20px;
+        }
+
+        .back-link a {
+            background: #e8dfd9;
+            color: #5f4b8b;
+            padding: 8px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .back-link a:hover {
+            background: #d9cfe8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fefcf9;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #e0d6f0;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #e8dfd9;
+            color: #5f4b8b;
+        }
+
+        tr:hover td {
+            background: #f6f3fc;
+        }
+
+        @media (max-width: 780px) {
+            .task {
+                margin: 20px;
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🔒 Аудит безопасности</h1>
+        <div class="subtitle">Лабораторная работа №7 – анализ и исправление уязвимостей</div>
+    </header>
+
+    <div class="task">
+     
+        <h2>1. XSS (межсайтовый скриптинг)</h2>
+        <div class="step">
+            <h3>🔍 Проблема</h3>
+            <div class="desc">
+                <p>Данные, введённые пользователем (ФИО, телефон, email, дата рождения и др.), а также значения из базы данных, выводились в HTML-страницы без экранирования. Злоумышленник мог внедрить произвольный JavaScript-код через поля формы или параметры URL.</p>
+            </div>
+            <h3>⚡ Чем грозило</h3>
+            <div class="desc">
+                <ul>
+                    <li>Кража сессионных cookies и перехват сессии</li>
+                    <li>Перенаправление на фишинговые сайты</li>
+                    <li>Подмена содержимого страницы (дефейс)</li>
+                    <li>Выполнение любых действий от имени пользователя</li>
+                </ul>
+            </div>
+            <h3>✅ Решение</h3>
+            <div class="desc">
+                <p>Во всех местах вывода пользовательских данных в HTML применена функция <code>htmlspecialchars()</code>. Она преобразует специальные символы (&lt;, &gt;, &quot;, &#039;, &amp;) в HTML-сущности, что полностью исключает выполнение внедрённого кода.</p>
+                <p><strong>Почему это работает:</strong> браузер интерпретирует <code>&lt;script&gt;</code> как обычный текст, а не как тег, поэтому любой вредоносный код становится безвредным.</p>
+            </div>
+            <div class="screenshot">
+                <img src="4_Xss.png" alt="Экранирование в форме">
+                <div class="caption">Скриншот 1: Все поля формы (ФИО, телефон, email, дата рождения) выводятся через <code>htmlspecialchars()</code> – XSS невозможен.</div>
+            </div>
+        </div>
+
+       
+        <h2>2. Information Disclosure (раскрытие информации)</h2>
+        <div class="step">
+            <h3>🔍 Проблема</h3>
+            <div class="desc">
+                <p><strong>Две основные проблемы:</strong></p>
+                <ul>
+                    <li>При ошибках подключения к БД или выполнении SQL-запроса приложение выводило пользователю полный текст исключения <code>PDOException</code> (с логином, хостом, именем базы, структурой запроса).</li>
+                    <li>На сервере присутствовал отладочный файл <code>hash.php</code>, который генерировал хэш пароля и мог быть использован для получения информации о системе.</li>
+                </ul>
+            </div>
+            <h3>⚡ Чем грозило</h3>
+            <div class="desc">
+                <ul>
+                    <li>Злоумышленник получал детали конфигурации БД, версию СУБД, пути к файлам – это упрощает подготовку целевых атак (SQL-инъекции, подбор паролей).</li>
+                    <li>Файл <code>hash.php</code> выдавал хэш пароля <code>admin123</code>, что помогало атакующему понять алгоритм хэширования или даже подобрать пароль методом перебора.</li>
+                    <li>Утечка внутренней архитектуры приложения.</li>
+                </ul>
+            </div>
+            <h3>✅ Решение</h3>
+            <div class="desc">
+                <p><strong>Для ошибок БД:</strong> Заменён прямой вывод <code>die($e->getMessage())</code> на логирование через <code>error_log()</code> и показ пользователю общего сообщения «Ошибка. Попробуйте позже.».</p>
+                <p><strong>Для отладочных файлов:</strong> Файл <code>hash.php</code> полностью удалён с сервера.</p>
+                <p><strong>Почему это работает:</strong> Пользователь никогда не видит технических деталей, а администратор может анализировать логи. Удаление отладочных файлов исключает утечку чувствительной информации.</p>
+            </div>
+            <div class="screenshot">
+                <img src="1_id.png" alt="Уязвимый код admin.php">
+                <div class="caption">Скриншот 2.1 (было): В <code>admin.php</code> при ошибке подключения к БД выводится полное сообщение исключения.</div>
+            </div>
+             <div class="screenshot">
+                <img src="1.1_id.png" alt="Исправленный код admin.php">
+                <div class="caption">Скриншот 2.2 (стало)): В <code>admin.php</code> логирование и показ пользователю общего сообщения</div>
+            </div>
+            <div class="screenshot">
+                <img src="2_id.png" alt="Уязвимый код index.php">
+                <div class="caption">Скриншот 3.1 (было): В <code>index.php</code> аналогично – подробности ошибки БД попадают на экран.</div>
+            </div>
+            <div class="screenshot">
+                <img src="2.1_id.png" alt="Исправленный код index.php">
+                <div class="caption">Скриншот 3.2 (стало): В <code>index.php</code> аналогично: логирование и показ пользователю общего сообщения .</div>
+            </div>
+            <div class="screenshot">
+                <img src="hash.png" alt="Удаление hash.php">
+                <div class="caption">Скриншот 4.1: Вывод отладочного файла <code>hash.php</code> в браузере, выдающего хэш пароля.</div>
+            </div>
+            <div class="screenshot">
+                <img src="0_id.png" alt="Удаление hash.php">
+                <div class="caption">Скриншот 4.2: Отладочный файл <code>hash.php</code>, выдающий хэш пароля, удалён из корня сервера.</div>
+            </div>
+        </div>
+
+       
+        <h2>3. SQL Injection</h2>
+        <div class="step">
+            <h3>🔍 Проблема</h3>
+            <div class="desc">
+                <p>В ранних версиях приложения SQL-запросы формировались через конкатенацию строк с пользовательским вводом. Злоумышленник мог внедрить произвольный SQL-код, изменив структуру запроса.</p>
+            </div>
+            <h3>⚡ Чем грозило</h3>
+            <div class="desc">
+                <ul>
+                    <li>Чтение любых данных из БД (включая пароли, личную информацию)</li>
+                    <li>Изменение или удаление записей анкет</li>
+                    <li>Получение прав администратора</li>
+                    <li>В некоторых СУБД – выполнение команд на сервере</li>
+                </ul>
+            </div>
+            <h3>✅ Решение</h3>
+            <div class="desc">
+                <p>Повсеместно внедрены подготовленные запросы (prepared statements) через PDO. Используются плейсхолдеры (<code>?</code> или <code>:name</code>) и метод <code>execute()</code> с передачей данных отдельно.</p>
+                <p><strong>Почему это работает:</strong> Пользовательские данные никогда не встраиваются в текст SQL-запроса как код – они передаются как параметры. Даже если злоумышленник попытается ввести <code>' OR 1=1 --</code>, это будет воспринято как обычная строка, а не как часть команды.</p>
+            </div>
+            <div class="screenshot">
+                <img src="5_SQL.png" alt="Подготовленный запрос INSERT">
+                <div class="caption">Скриншот 5: Пример вставки языков – используется <code>prepare()</code> с плейсхолдерами <code>?</code> и <code>execute([...])</code>.</div>
+            </div>
+            <div class="screenshot">
+                <img src="6_SQL.png" alt="Подготовленный запрос DELETE">
+                <div class="caption">Скриншот 6: Удаление анкеты также через подготовленный запрос – SQL-инъекция невозможна.</div>
+            </div>
+        </div>
+
+        
+        <h2>4. CSRF (Cross‑Site Request Forgery)</h2>
+        <div class="step">
+            <h3>🔍 Проблема</h3>
+            <div class="desc">
+                <p>Отсутствие защиты от подделки межсайтовых запросов – злоумышленник мог создать вредоносную форму на своём сайте и отправить POST-запрос от имени авторизованного пользователя (например, изменить или удалить анкету).</p>
+            </div>
+            <h3>⚡ Чем грозило</h3>
+            <div class="desc">
+                <ul>
+                    <li>Несанкционированное изменение данных анкеты</li>
+                    <li>Удаление анкеты без ведома пользователя</li>
+                    <li>Создание фальшивых записей от имени жертвы</li>
+                </ul>
+            </div>
+            <h3>✅ Решение</h3>
+            <div class="desc">
+                <p>Внедрён механизм CSRF-токенов:</p>
+                <ul>
+                    <li>При старте сессии генерируется уникальный токен (<code>bin2hex(random_bytes(32))</code>).</li>
+                    <li>Во все формы добавлено скрытое поле с этим токеном.</li>
+                    <li>При обработке POST-запроса токен сверяется с сохранённым в сессии – если не совпадает, запрос отклоняется.</li>
+                </ul>
+                <p><strong>Почему это работает:</strong> Злоумышленник не знает случайный токен текущей сессии, поэтому не может подделать запрос, проходящий валидацию.</p>
+            </div>
+            <div class="screenshot">
+                <img src="7_CSRF.png" alt="Генерация CSRF-токена">
+                <div class="caption">Скриншот 7: В начале скрипта генерируется токен и сохраняется в сессии.</div>
+            </div>
+            <div class="screenshot">
+                <img src="8_CSRF.png" alt="Скрытое поле с токеном">
+                <div class="caption">Скриншот 8: В каждой форме добавляется скрытое поле <code>csrf_token</code> со значением токена из сессии.</div>
+            </div>
+            <div class="screenshot">
+                <img src="9_CSRF.png" alt="Проверка CSRF-токена">
+                <div class="caption">Скриншот 9: При обработке POST-запроса проверяется наличие и совпадение токена – при несовпадении вызывается <code>die('Ошибка CSRF')</code>.</div>
+            </div>
+        </div>
+
+       
+        <h2>5. Include и Upload уязвимости</h2>
+        <div class="step">
+            <h3>🔍 Проблема</h3>
+            <div class="desc">
+                <p>Возможность динамического включения файлов (через параметры вида <code>?page=...</code>) и отсутствие контроля загружаемых файлов могли привести к выполнению произвольного кода на сервере.</p>
+            </div>
+            <h3>⚡ Чем грозило</h3>
+            <div class="desc">
+                <ul>
+                    <li><strong>LFI (Local File Inclusion):</strong> чтение любых файлов сервера (<code>/etc/passwd</code>, конфигурации).</li>
+                    <li><strong>RFI (Remote File Inclusion):</strong> выполнение скрипта с удалённого сервера – полный захват приложения.</li>
+                    <li><strong>Upload:</strong> загрузка PHP-шелла или вредоносного скрипта через форму.</li>
+                </ul>
+            </div>
+            <h3>✅ Решение</h3>
+            <div class="desc">
+                <p><strong>Include:</strong> Все операторы <code>include</code> и <code>require</code> используют только фиксированные (константные) имена файлов, например <code>include 'anketa.php';</code>. Динамическое подключение на основе пользовательского ввода отсутствует.</p>
+                <p><strong>Upload:</strong> В приложении нет ни одной формы загрузки файлов (<code>enctype="multipart/form-data"</code>) и соответствующего обработчика. Следовательно, уязвимость отсутствует.</p>
+                <p>Дополнительно удалены все временные и отладочные файлы (в том числе <code>hash.php</code>), которые могли быть использованы для инклюда.</p>
+                <p><strong>Почему это работает:</strong> При отсутствии динамических путей и форм загрузки атакующему некуда передать вредоносное имя файла или загрузить шелл – вектор атаки полностью закрыт.</p>
+            </div>
+            <div class="screenshot">
+                <img src="3_Include_upload.png" alt="Статический include">
+                <div class="caption">Скриншот 10: Все включения файлов используют константные имена – <code>include 'anketa.php';</code>. Динамических инклюдов нет, загрузка файлов отсутствует.</div>
+            </div>
+        </div>
+
+        
+        <h2>📊 Итоговая таблица устранённых уязвимостей</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Уязвимость</th>
+                    <th>Статус</th>
+                    <th>Способ защиты</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>XSS (межсайтовый скриптинг)</td>
+                    <td>✅ Защищено</td>
+                    <td><code>htmlspecialchars()</code> при любом выводе в HTML</td>
+                </tr>
+                <tr>
+                    <td>Information Disclosure (раскрытие информации)</td>
+                    <td>✅ Исправлено</td>
+                    <td>Скрытие деталей ошибок (логирование), удаление отладочного файла <code>hash.php</code></td>
+                </tr>
+                <tr>
+                    <td>SQL Injection</td>
+                    <td>✅ Защищено</td>
+                    <td>Подготовленные запросы (PDO prepare/execute)</td>
+                </tr>
+                <tr>
+                    <td>CSRF (подделка межсайтовых запросов)</td>
+                    <td>✅ Исправлено</td>
+                    <td>Генерация и проверка уникального токена в сессии</td>
+                </tr>
+                <tr>
+                    <td>Include / Upload</td>
+                    <td>✅ Безопасно</td>
+                    <td>Нет динамических include, отсутствует функционал загрузки файлов</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="desc" style="margin-top: 15px;">
+            <p>Все выявленные критические уязвимости устранены. Приложение соответствует современным требованиям безопасной разработки.</p>
+        </div>
+
+        <div class="back-link">
+            <a href="index.php">← Вернуться к анкете</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>Уязвимости XSS, Information Disclosure (включая удаление hash.php), SQL Injection, CSRF, Include/Upload – исправлены.</p>
+    </footer>
+</div>
+
+</body>
+</html>
